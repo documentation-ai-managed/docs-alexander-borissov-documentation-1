@@ -1,0 +1,163 @@
+---
+title: Configuration Options
+description: Customize your documentation space settings, permissions, and integrations.
+---
+
+## Overview
+
+Configure your Alexander Borissov Documentation space to match your project's needs. Adjust space settings for organization, manage user roles for secure access, customize branding with your brand color (`#3B82F6`), and integrate external tools for enhanced workflows. Start with the dashboard at `https://dashboard.example.com` to access these options.
+
+<Callout kind="info">
+  Changes to space settings apply immediately, but permission updates may require user logouts.
+</Callout>
+
+## Space and Page Settings
+
+Manage global space configurations and individual page properties.
+
+<Columns cols={2}>
+  <Card title="Space Settings" icon="settings">
+    Control visibility, versioning, and search indexing.
+  </Card>
+  <Card title="Page Settings" icon="file-text">
+    Set permissions, templates, and metadata per page.
+  </Card>
+</Columns>
+
+Use the following configuration structure in your space settings JSON:
+
+<CodeGroup tabs="JSON,YAML">
+  ```json
+  {
+    "space": {
+      "name": "Alexander Borissov Documentation",
+      "visibility": "private",
+      "versioning": true,
+      "searchEnabled": true
+    },
+    "defaultPage": {
+      "template": "docs",
+      "autoPublish": false
+    }
+  }
+  ```
+  ```yaml
+  space:
+    name: Alexander Borissov Documentation
+    visibility: private
+    versioning: true
+    searchEnabled: true
+  defaultPage:
+    template: docs
+    autoPublish: false
+  ```
+</CodeGroup>
+
+## User Roles and Permissions
+
+Define roles to control access. Assign roles via the admin panel.
+
+| Role       | View | Edit | Admin | Description                          |
+|------------|------|------|-------|--------------------------------------|
+| Viewer     | ✅   | ❌   | ❌    | Read-only access to all pages.      |
+| Editor     | ✅   | ✅   | ❌    | Edit pages, but cannot manage users. |
+| Admin      | ✅   | ✅   | ✅    | Full control including user management. |
+
+<Callout kind="alert">
+  Always review permissions before granting Admin access to prevent unauthorized changes.
+</Callout>
+
+## Branding and Theme Adjustments
+
+Customize the look with your brand color and custom themes.
+
+<Steps>
+  <Step title="Update Brand Color" icon="palette">
+    Navigate to Space Settings > Branding.
+    
+    Enter `#3B82F6` in the primary color field.
+  </Step>
+  <Step title="Apply Custom CSS" icon="code">
+    Enable custom styles and add your CSS.
+    
+````css
+:root {
+  --brand-primary: #3B82F6;
+  --brand-secondary: #1D4ED8;
+}
+````
+  </Step>
+  <Step title="Preview and Save" icon="eye">
+    Preview changes and save to apply site-wide.
+  </Step>
+</Steps>
+
+## Integration with External Tools
+
+Connect your documentation to tools like GitHub, Slack, or webhooks.
+
+<Tabs>
+  <Tab title="GitHub" icon="github">
+    Sync repositories for automatic documentation updates.
+    
+    <ParamField header="X-GitHub-Event" param-type="string" required="true">
+      Event type like `push` or `pull_request`.
+    </ParamField>
+    
+    Endpoint: `https://api.example.com/webhooks/github`
+  </Tab>
+  <Tab title="Slack" icon="message-circle">
+    Notify your team on updates.
+    
+    Use webhook URL: `https://hooks.slack.com/services/YOUR_WEBHOOK`
+    
+    <CodeGroup tabs="cURL,JavaScript">
+      ```bash
+      curl -X POST https://hooks.slack.com/services/YOUR_WEBHOOK \
+        -H 'Content-type: application/json' \
+        --data '{"text":"New doc published!"}'
+      ```
+      ```javascript
+      await fetch('https://hooks.slack.com/services/YOUR_WEBHOOK', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: 'New doc published!' })
+      });
+      ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+<Expandable title="Advanced Integrations" default-open="false">
+  For custom webhooks, configure:
+  
+  ```json
+  {
+    "webhookUrl": "https://your-webhook-url.com/webhook",
+    "events": ["page.update", "space.export"],
+    "secret": "YOUR_SECRET"
+  }
+  ```
+  
+  Test with a `POST` request to verify.
+</Expandable>
+
+## Troubleshooting
+
+If configurations fail:
+
+1. Clear cache in dashboard settings.
+2. Verify JSON/YAML syntax using a validator.
+3. Check logs at `https://dashboard.example.com/logs`.
+
+<Columns cols={3}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Get started fast.
+  </Card>
+  <Card title="Authentication" icon="lock" href="/authentication">
+    Secure your space.
+  </Card>
+  <Card title="Introduction" icon="book-open" href="/introduction">
+    Learn the basics.
+  </Card>
+</Columns>

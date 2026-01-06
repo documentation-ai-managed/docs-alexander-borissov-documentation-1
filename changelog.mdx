@@ -1,0 +1,129 @@
+---
+title: Changelog
+description: Track the latest updates, improvements, and fixes in Alexander Borissov Documentation.
+---
+
+## Recent Updates
+
+Stay informed about the latest changes to Alexander Borissov Documentation. You can find release notes, new features, bug fixes, and improvements here. Check this page regularly to ensure you use the most up-to-date version.
+
+<Callout kind="info">
+  Subscribe to our RSS feed or join the Discord community to get notified of new releases automatically.
+</Callout>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Added support for custom brand colors in documentation themes. Set your `{brandColor}` in the config to match `#3B82F6`.
+- Introduced Mermaid diagram rendering directly in MDX pages for flowcharts and sequences.
+- New `<Video>` component for embedding YouTube and self-hosted videos with controls.
+
+## Improvements
+
+- Enhanced search performance across all documentation pages.
+- Better mobile responsiveness for `<Tabs>` and `<Columns>` components.
+
+## Bug Fixes
+
+- Fixed parsing errors with nested code blocks using 4 backticks.
+- Resolved issues with special character escaping in prose (`{`, `}`, `<`, `>`).
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- `<Update>` component for changelog entries with tags like `feature` and `bugfix`.
+- `<ParamField>` and `<ResponseField>` for API parameter documentation.
+- Integrated Lucide icons throughout all components.
+
+## Improvements
+
+- Optimized MDX parsing speed by 40% for large documentation sites.
+- Added `default-open` prop to `<Expandable>` for better UX.
+
+## Bug Fixes
+
+- Corrected heading hierarchy enforcement (no H1 in body content).
+- Fixed attribute quoting in JSX components (double quotes only).
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## New Features
+
+- Core MDX components: `<Callout>`, `<Card>`, `<Steps>`, `<Tabs>`, and more.
+- YAML frontmatter validation with no blank lines allowed.
+- Full support for fenced code blocks including `mermaid`.
+
+## Breaking Changes
+
+- Removed legacy `<Mermaid>` component; use code blocks only.
+- Enforced PascalCase for all component names.
+
+## Initial Setup
+
+- Basic documentation structure with H2-first headings.
+
+</Update>
+
+## How to Upgrade
+
+Follow these steps to upgrade your Alexander Borissov Documentation instance.
+
+<Steps>
+  <Step title="Backup" icon="database">
+
+    Create a backup of your current docs directory.
+
+  </Step>
+  <Step title="Update Package" icon="download">
+
+    <CodeGroup tabs="npm,yarn">
+````bash
+npm install alexander-borissov-docs@latest
+````
+````bash
+yarn add alexander-borissov-docs@latest
+````
+    </CodeGroup>
+
+  </Step>
+  <Step title="Rebuild" icon="zap">
+
+    Run the build command:
+
+````bash
+npm run build
+````
+
+  </Step>
+  <Step title="Deploy" icon="rocket">
+
+    Deploy to your hosting provider, such as Vercel or Netlify.
+
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  After upgrading, review the `<Update>` entries above for any breaking changes.
+</Callout>
+
+## Upcoming Roadmap
+
+Explore what's coming next for Alexander Borissov Documentation.
+
+<Columns cols={3}>
+  <Card title="AI Assistance" icon="bot" href="#">
+    Automated content generation and smart search.
+  </Card>
+  <Card title="Multi-Language" icon="globe" href="#">
+    Full i18n support for global teams.
+  </Card>
+  <Card title="Advanced Analytics" icon="bar-chart-3" href="#">
+    Page views, search trends, and user insights.
+  </Card>
+</Columns>

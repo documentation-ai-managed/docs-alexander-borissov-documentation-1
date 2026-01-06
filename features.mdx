@@ -1,0 +1,131 @@
+---
+title: Key Features
+description: Explore the main capabilities for organizing, editing, and sharing your project docs.
+---
+
+## Overview
+
+Alexander Borissov Documentation provides powerful tools to manage your project documentation efficiently. You organize content hierarchically, search with precision, track changes over time, and share in multiple formats. These features streamline your workflow from creation to collaboration.
+
+<Columns cols={3}>
+  <Card title="Organization Tools" icon="folder" href="#document-organization-tools">
+    Structure docs with folders, tags, and hierarchies.
+  </Card>
+  <Card title="Search & Filtering" icon="search" href="#search-and-filtering-options">
+    Find content instantly across your entire space.
+  </Card>
+  <Card title="Version History" icon="git-branch" href="#version-history-tracking">
+    Track and revert changes with full audit trails.
+  </Card>
+</Columns>
+
+<Columns cols={2}>
+  <Card title="Export Options" icon="download" href="#export-and-sharing-formats">
+    Export to PDF, HTML, or Markdown effortlessly.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration-features">
+    Share securely with teams and external viewers.
+  </Card>
+</Columns>
+
+## Document Organization Tools
+
+You structure your documentation using nested folders, tags, and custom hierarchies. Create spaces for projects, add labels for quick navigation, and use drag-and-drop to rearrange pages.
+
+<Steps>
+  <Step title="Create a Folder" icon="folder-plus">
+    Navigate to your space root. Click the `+` button and select "New Folder". Name it "API Reference".
+  </Step>
+  <Step title="Add Tags" icon="tag">
+    Open a document. In the sidebar, add tags like `api`, `v2`, `internal`.
+  </Step>
+  <Step title="Rearrange Pages" icon="move">
+    Drag pages between folders. Use the outline view for bulk operations.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use consistent naming conventions like `{project}-{version}-{topic}` for tags to enhance discoverability.
+</Callout>
+
+## Search and Filtering Options
+
+Search across all documents with full-text indexing. Filter by tags, dates, authors, or content types. Advanced queries support boolean operators.
+
+<Tabs>
+  <Tab title="Basic Search" icon="search">
+    Type keywords in the global search bar. Results update live.
+  </Tab>
+  <Tab title="Advanced Filters" icon="filter">
+    Combine filters: `tag:api AND author:alex date>2024-01-01`.
+  </Tab>
+  <Tab title="Saved Searches" icon="bookmark">
+    Save frequent queries for one-click access.
+  </Tab>
+</Tabs>
+
+```javascript
+// Example: Programmatic search via API
+const results = await fetch('https://api.example.com/search?q=authentication&tags=api,v2');
+console.log(results.json());
+```
+
+## Version History Tracking
+
+Every edit creates a versioned snapshot. You view diffs, restore previous states, or compare branches. Audit logs track who changed what and when.
+
+<CodeGroup tabs="Web UI,CLI">
+```javascript
+// Web UI: Click "History" on any page
+// View changes, revert with one click
+```
+
+````bash
+# CLI: List versions
+doc-cli history --page "api/auth.mdx"
+
+# Restore version
+doc-cli restore --page "api/auth.mdx" --version v1.2.3
+````
+</CodeGroup>
+
+<Expandable title="Advanced Branching" default-open="false">
+  Create branches for features: `doc-cli branch feature/dark-mode`. Merge when ready.
+</Expandable>
+
+## Export and Sharing Formats
+
+Export your docs to various formats for offline use or embedding. Share public links with password protection or generate embed codes.
+
+| Format     | Use Case                  | Supported Features          |
+|------------|---------------------------|-----------------------------|
+| PDF       | Printing, reports        | Images, tables, headings   |
+| HTML      | Web embedding            | Interactive components     |
+| Markdown  | GitHub repos, backups    | Full MDX syntax preserved  |
+| ZIP       | Full space archive       | All assets included        |
+
+<Callout kind="success">
+  Exports retain all interactive elements like tabs and steps for HTML.
+</Callout>
+
+<Tabs>
+  <Tab title="PDF Export" icon="file-text">
+    Select pages > Export > PDF. Customize cover and margins.
+  </Tab>
+  <Tab title="Share Link" icon="share-2">
+    Right-click page > Share > Generate link with expiration.
+  </Tab>
+</Tabs>
+
+## Next Steps
+
+Dive deeper with these guides:
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Set up your first space in minutes.
+  </Card>
+  <Card title="Advanced Search" icon="zoom-in" href="/advanced-search">
+    Master query syntax and integrations.
+  </Card>
+</Columns>

@@ -1,0 +1,123 @@
+---
+title: Introduction to Alexander Borissov Documentation
+description: Discover the default documentation space designed for organizing and managing all your project documentation efficiently.
+---
+
+## Overview
+
+Alexander Borissov Documentation provides your default space to organize, create, and manage project documentation. You get a centralized hub with intuitive tools for writing, collaborating, and publishing docs. Customize it to match your brand using colors like `#3B82F6`.
+
+## Key Benefits
+
+Organize your project docs efficiently with these core advantages.
+
+<Columns cols={3}>
+  <Card title="Centralized Hub" icon="layers" href="#navigation-basics">
+    Keep all documentation in one place. Access versions, drafts, and published pages seamlessly.
+  </Card>
+  <Card title="Collaboration Ready" icon="users" href="#interface-walkthrough">
+    Invite team members to edit and review in real-time.
+  </Card>
+  <Card title="Brand Customization" icon="palette" href="#brand-customization">
+    Apply your colors and themes effortlessly.
+  </Card>
+</Columns>
+
+## Quick Start
+
+Get up and running in minutes.
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Sign up at `https://docs.example.com/register` with your email.
+  </Step>
+  <Step title="New Space" icon="plus">
+    Click "New Documentation Space" and name it "Alexander Borissov".
+  </Step>
+  <Step title="Add First Page" icon="file-plus">
+    Select "introduction.mdx" and start editing.
+  </Step>
+  <Step title="Publish" icon="upload-cloud">
+    Hit publish to make your docs live.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Explore the sidebar for quick navigation to pages like `/quickstart` or `/guides`.
+</Callout>
+
+## Interface Walkthrough
+
+Familiarize yourself with the main areas using these tabs.
+
+<Tabs>
+  <Tab title="Sidebar" icon="sidebar">
+    Use the left sidebar to browse pages, search content, and manage settings.
+
+    - Pages list
+    - Search bar
+    - Settings gear
+  </Tab>
+  <Tab title="Editor" icon="edit-3">
+    The central editor supports MDX with live preview.
+
+    Split view toggles between code and rendered output.
+  </Tab>
+  <Tab title="Preview" icon="eye">
+    Right panel shows the published view. Test links and components here.
+  </Tab>
+</Tabs>
+
+## Navigation Basics
+
+Navigate effortlessly:
+
+1. Use the search bar for quick page finds.
+2. Breadcrumbs show your current path.
+3. Keyboard shortcuts: `<kbd>Ctrl</kbd>+<kbd>K</kbd>` for search, `<kbd>Ctrl</kbd>+<kbd>S</kbd>` to save.
+
+<Expandable title="Advanced Navigation Tips" default-open="false">
+  Pin frequently used pages to the top of the sidebar. Create custom sections for organizing large projects.
+</Expandable>
+
+## Brand Customization
+
+Tailor the look with your brand color `#3B82F6`.
+
+<CodeGroup tabs="CSS,JSON">
+  ````css
+  :root {
+    --brand-primary: #3B82F6;
+  }
+
+  .header {
+    background-color: var(--brand-primary);
+  }
+  ````
+
+  ````json
+  {
+    "theme": {
+      "primaryColor": "#3B82F6",
+      "logo": "your-logo.svg"
+    }
+  }
+  ````
+</CodeGroup>
+
+```mermaid
+graph LR
+    A[Home] --> B[Docs]
+    B --> C[Sidebar]
+    C --> D[Editor]
+    D --> E[Preview]
+```
+
+<Columns cols={2}>
+  <Card title="Next: Quickstart" icon="zap" href="/quickstart">
+    Dive into setup and first edits.
+  </Card>
+  <Card title="Guides" icon="book-open" href="/guides">
+    Explore advanced features.
+  </Card>
+</Columns>

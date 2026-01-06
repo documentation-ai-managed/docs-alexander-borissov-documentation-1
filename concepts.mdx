@@ -1,0 +1,149 @@
+---
+title: Core Concepts
+description: Learn the foundational elements that power the documentation management system.
+---
+
+## Overview
+
+You manage your project documentation using Alexander Borissov's documentation system. This space organizes content into spaces, projects, pages, and blocks. Understand these core concepts to structure your docs effectively and collaborate with your team.
+
+<Callout kind="info">
+  Start with a documentation space to group related projects. Each space contains pages with hierarchical navigation.
+</Callout>
+
+## Key Concepts
+
+<Columns cols={2}>
+  <Card title="Documentation Spaces" icon="folder" href="#documentation-spaces">
+    Group multiple projects under one space for organized access.
+  </Card>
+  <Card title="Projects" icon="package" href="#projects">
+    Individual repositories or document collections within a space.
+  </Card>
+  <Card title="Page Hierarchies" icon="layout" href="#page-hierarchies">
+    Nested structure for logical navigation and content organization.
+  </Card>
+  <Card title="Content Blocks" icon="blocks" href="#content-blocks">
+    Reusable components like text, code, and media.
+  </Card>
+</Columns>
+
+## Documentation Spaces and Projects
+
+Documentation spaces act as top-level containers. Create a space for each major initiative, such as `Product Docs` or `Developer Guides`. Within a space, add projects to separate concerns.
+
+```javascript
+// Example: Creating a space via API
+const createSpace = async () => {
+  const response = await fetch(`https://api.example.com/spaces`, {
+    method: 'POST',
+    headers: { 'Authorization': `Bearer ${YOUR_API_KEY}` },
+    body: JSON.stringify({
+      name: 'My Project Docs',
+      description: 'Central hub for all documentation.'
+    })
+  });
+  return response.json();
+};
+```
+
+<Expandable title="Advanced Space Settings" default-open="false">
+  Configure permissions, themes, and integrations at the space level. Use the dashboard at `https://dashboard.example.com/spaces`.
+</Expandable>
+
+## Page Hierarchies and Structure
+
+Build intuitive navigation with nested pages. Parent pages contain child pages, forming a tree structure.
+
+```mermaid
+graph TD
+    A[Root Space] --> B[Introduction]
+    A --> C[Guides]
+    C --> D[Quickstart]
+    C --> E[Authentication]
+    B --> F[Overview]
+    F --> G[Concepts]
+```
+
+Link pages using relative paths like `/concepts` or anchor links `#section-name`.
+
+## Content Types and Blocks
+
+Choose from various content types to enrich your pages.
+
+<Tabs>
+  <Tab title="Text Blocks" icon="file-text">
+    Write prose, lists, and tables using Markdown syntax.
+    
+    ```
+    ## Heading
+    
+    - List item
+    | Col1 | Col2 |
+    |------|------|
+    | Data | Data |
+    ```
+  </Tab>
+  <Tab title="Code Blocks" icon="code">
+    Embed executable code with syntax highlighting.
+    
+    ````javascript
+    function greet(name) {
+      return `Hello, ${name}!`;
+    }
+    console.log(greet('User'));
+    ````
+  </Tab>
+  <Tab title="Media" icon="image">
+    Add images, videos, and embeds.
+    
+    <Image
+      src="https://example.com/screenshot.png"
+      alt="Dashboard overview"
+      width="800"
+      height="400"
+    />
+  </Tab>
+</Tabs>
+
+## Collaboration Workflows
+
+Follow these steps to collaborate effectively.
+
+<Steps>
+  <Step title="Create or Edit Page" icon="edit-3">
+    Navigate to your space and select `New Page`.
+  </Step>
+  <Step title="Add Content Blocks" icon="plus">
+    Drag and drop blocks like text, code, or tables.
+  </Step>
+  <Step title="Review Changes" icon="eye">
+    Use version history to compare edits.
+  </Step>
+  <Step title="Publish and Share" icon="share-2">
+    Publish to make live, then share the URL.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="JavaScript,Python">
+```javascript
+// Share page via API
+await fetch(`https://api.example.com/pages/${pageId}/share`, {
+  method: 'POST',
+  body: JSON.stringify({ public: true })
+});
+```
+```python
+# Share page via API
+import requests
+requests.post(f'https://api.example.com/pages/{page_id}/share', json={'public': True})
+```
+</CodeGroup>
+
+<Callout kind="tip">
+  Enable real-time collaboration for teams. Multiple users edit simultaneously without conflicts.
+</Callout>
+
+## Next Steps
+
+Explore practical applications in other sections like [Quickstart](/quickstart) or set up [Authentication](/authentication). Use these concepts to build scalable documentation.
